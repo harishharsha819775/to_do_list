@@ -36,82 +36,259 @@
         </button>
       </nav>
       <div class="sidebar-divider"></div>
-      <div class="subject-heading"><p class="section-label">Subjects</p><button class="icon-button" id="addSubjectButton" type="button" aria-label="Add subject" title="Add subject"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      <div class="subject-heading">
+        <p class="section-label">Subjects</p>
+        <button class="icon-button" id="addSubjectButton" type="button" aria-label="Add subject" title="Add subject">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
       <div class="subject-list" id="subjectList"></div>
       <div class="sidebar-bottom">A little progress each day adds up to big results.</div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div><p class="eyebrow">Your personal study space</p><h1>Dashboard</h1></div>
+        <div>
+          <p class="eyebrow">Your personal study space</p>
+          <h1>Dashboard</h1>
+        </div>
         <div class="topbar-date" id="todayLabel"></div>
       </header>
+
       <section class="welcome-row">
-        <div><h2 id="greeting">Make today count ✨</h2><p>Stay focused, keep learning, and celebrate every small win.</p></div>
+        <div>
+          <h2 id="greeting">Make today count</h2>
+          <p>Stay focused, keep learning, and celebrate every small win.</p>
+        </div>
         <button class="primary-button" id="addTaskButton" type="button">
           <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          Add a task
+          <span>Add a task</span>
         </button>
       </section>
+
       <section class="overview" aria-label="Study progress overview">
         <article class="overview-card progress-card">
-          <p class="card-label">Your progress</p>
+          <div class="progress-header">
+            <p class="card-label">Overall progress</p>
+            <span class="progress-badge" id="progressBadge">0% done</span>
+          </div>
           <div class="progress-row">
             <div class="progress-ring" id="progressRing"><span id="progressPercent">0%</span></div>
-            <div class="progress-copy"><strong id="progressSummary">Ready when you are</strong><span id="progressDetail">Add a task to start your study plan</span></div>
+            <div class="progress-copy">
+              <strong id="progressSummary">Ready when you are</strong>
+              <span id="progressDetail">Add a task to start your study plan</span>
+            </div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div
+              class="progress-bar-track"
+              id="progressBar"
+              role="progressbar"
+              aria-label="Task completion progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+            <div class="progress-bar-meta">
+              <span id="progressBarLabel">0 of 0 tasks completed</span>
+              <span id="progressBarPercent">0%</span>
+            </div>
           </div>
         </article>
-        <article class="overview-card stat-card">
-          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><strong class="stat-value" id="dueTodayValue">0</strong><span class="stat-caption">Tasks due today</span></div>
-        </article>
-        <article class="overview-card stat-card">
-          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6m0 12h16M7 15l4-4 3 2 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><strong class="stat-value" id="completedValue">0</strong><span class="stat-caption">Tasks completed</span></div>
-        </article>
+
+        <div class="stats-grid">
+          <article class="overview-card stat-card stat-total">
+            <div class="stat-top">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              </div>
+              <span class="stat-tag">All</span>
+            </div>
+            <div>
+              <strong class="stat-value" id="totalValue">0</strong>
+              <span class="stat-caption">Total tasks</span>
+            </div>
+          </article>
+
+          <article class="overview-card stat-card stat-pending">
+            <div class="stat-top">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v4.8l3.2 1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="stat-tag" id="overdueTag">Active</span>
+            </div>
+            <div>
+              <strong class="stat-value" id="pendingValue">0</strong>
+              <span class="stat-caption">Pending tasks</span>
+            </div>
+          </article>
+
+          <article class="overview-card stat-card stat-completed">
+            <div class="stat-top">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6m0 12h16M7 15l4-4 3 2 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="stat-tag">Done</span>
+            </div>
+            <div>
+              <strong class="stat-value" id="completedValue">0</strong>
+              <span class="stat-caption">Completed tasks</span>
+            </div>
+          </article>
+
+          <article class="overview-card stat-card stat-today">
+            <div class="stat-top">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="stat-tag">Today</span>
+            </div>
+            <div>
+              <strong class="stat-value" id="dueTodayValue">0</strong>
+              <span class="stat-caption">Due today</span>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section aria-labelledby="tasksTitle">
         <div class="tasks-header">
-          <div><h2 id="tasksTitle">My tasks</h2><p id="taskSummary">Everything you need to stay on track</p></div>
+          <div>
+            <h2 id="tasksTitle">My tasks</h2>
+            <p id="taskSummary">Everything you need to stay on track</p>
+          </div>
           <div class="task-controls">
             <label class="search-wrap">
               <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
               <input class="search-input" id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+              <button class="search-clear" id="clearSearchButton" type="button" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
             </label>
+            <select class="sort-select" id="priorityFilterSelect" aria-label="Filter by priority">
+              <option value="all">All priorities</option>
+              <option value="high">High priority</option>
+              <option value="medium">Medium priority</option>
+              <option value="low">Low priority</option>
+            </select>
             <select class="sort-select" id="sortSelect" aria-label="Sort tasks">
-              <option value="due">Due date</option><option value="priority">Priority</option><option value="created">Recently added</option>
+              <option value="due">Sort: Due date</option>
+              <option value="priority">Sort: Priority</option>
+              <option value="created">Sort: Recently added</option>
             </select>
           </div>
         </div>
         <div class="filter-row" id="filterRow" aria-label="Filter tasks">
-          <button class="filter-button active" type="button" data-filter="all">All tasks</button>
-          <button class="filter-button" type="button" data-filter="active">To do</button>
-          <button class="filter-button" type="button" data-filter="completed">Completed</button>
+          <button class="filter-button active" type="button" data-filter="all">
+            <span>All</span><span class="filter-count" id="filterAllCount">0</span>
+          </button>
+          <button class="filter-button" type="button" data-filter="pending">
+            <span>Pending</span><span class="filter-count" id="filterPendingCount">0</span>
+          </button>
+          <button class="filter-button" type="button" data-filter="completed">
+            <span>Completed</span><span class="filter-count" id="filterCompletedCount">0</span>
+          </button>
         </div>
         <div class="task-list" id="taskList"></div>
       </section>
     </main>
   </div>
 
+  <!-- Task Add / Edit Modal -->
   <div class="modal-backdrop" id="taskModal" hidden>
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-heading">
-        <div><h2 id="modalTitle">Add a study task</h2><p>Break your goals into one manageable next step.</p></div>
-        <button class="icon-button modal-close" type="button" id="closeModalButton" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div>
+          <h2 id="modalTitle">Add a study task</h2>
+          <p>Break your goals into one manageable next step.</p>
+        </div>
+        <button class="icon-button modal-close" type="button" id="closeModalButton" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <form id="taskForm">
         <div class="form-grid">
-          <div class="form-field full"><label for="taskTitleInput">Task name</label><input class="field" id="taskTitleInput" name="title" type="text" maxlength="100" placeholder="e.g. Review chapter 4 notes" required></div>
-          <div class="form-field"><label for="taskSubjectInput">Subject</label><select class="field-select" id="taskSubjectInput" name="subject" required></select></div>
-          <div class="form-field"><label for="taskDateInput">Due date</label><input class="field" id="taskDateInput" name="dueDate" type="date" required></div>
-          <div class="form-field"><label for="taskPriorityInput">Priority</label><select class="field-select" id="taskPriorityInput" name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
-          <div class="form-field full"><label for="taskNotesInput">Notes <span style="font-weight:400;color:#aaa8b6">(optional)</span></label><textarea class="field textarea" id="taskNotesInput" name="notes" maxlength="300" placeholder="Add a few details to help you get started..."></textarea></div>
+          <div class="form-field full">
+            <label for="taskTitleInput">Task name</label>
+            <input class="field" id="taskTitleInput" name="title" type="text" maxlength="100" placeholder="e.g. Review chapter 4 notes" required>
+          </div>
+          <div class="form-field">
+            <label for="taskSubjectInput">Subject</label>
+            <select class="field-select" id="taskSubjectInput" name="subject" required></select>
+          </div>
+          <div class="form-field">
+            <label for="taskDateInput">Due date</label>
+            <input class="field" id="taskDateInput" name="dueDate" type="date" required>
+          </div>
+          <div class="form-field full">
+            <label for="taskPriorityInput">Priority</label>
+            <select class="field-select" id="taskPriorityInput" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="taskNotesInput">Notes <span class="label-optional">(optional)</span></label>
+            <textarea class="field textarea" id="taskNotesInput" name="notes" maxlength="300" placeholder="Add a few details to help you get started..."></textarea>
+          </div>
         </div>
-        <div class="modal-footer"><button class="secondary-button" type="button" id="cancelModalButton">Cancel</button><button class="primary-button" type="submit" id="saveTaskButton">Save task</button></div>
+        <div class="modal-footer">
+          <button class="secondary-button" type="button" id="cancelModalButton">Cancel</button>
+          <button class="primary-button" type="submit" id="saveTaskButton">Save task</button>
+        </div>
       </form>
     </section>
   </div>
+
+  <!-- Add Subject Modal -->
+  <div class="modal-backdrop" id="subjectModal" hidden>
+    <section class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle">
+      <div class="modal-heading">
+        <div>
+          <h2 id="subjectModalTitle">Add a subject</h2>
+          <p>Organize your tasks by course, topic, or category.</p>
+        </div>
+        <button class="icon-button modal-close" type="button" id="closeSubjectModalButton" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <form id="subjectForm">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="subjectNameInput">Subject name</label>
+            <input class="field" id="subjectNameInput" name="name" type="text" maxlength="60" placeholder="e.g. Computer Science" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="secondary-button" type="button" id="cancelSubjectModalButton">Cancel</button>
+          <button class="primary-button" type="submit">Add subject</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <section class="modal modal-compact" role="alertdialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalMessage">
+      <div class="modal-heading">
+        <div>
+          <h2 id="confirmModalTitle">Delete task?</h2>
+          <p id="confirmModalMessage">This action cannot be undone.</p>
+        </div>
+        <button class="icon-button modal-close" type="button" id="closeConfirmModalButton" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button class="secondary-button" type="button" id="cancelConfirmButton">Cancel</button>
+        <button class="danger-button" type="button" id="confirmDeleteButton">Delete task</button>
+      </div>
+    </section>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js" defer></script>

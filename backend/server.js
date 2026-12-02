@@ -31,7 +31,7 @@ app.use(cors({
     }
     callback(new ApiError(403, "This origin is not allowed by the CORS policy."));
   },
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type"]
 }));
 app.use(express.json({ limit: "10kb" }));

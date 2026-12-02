@@ -44,6 +44,25 @@ router.put("/:id", async (req, res) => {
   res.json(task);
 });
 
+router.patch("/:id", async (req, res) => {
+  if (!isValidId(req.params.id)) throw new ApiError(400, "Task ID is invalid.");
+  const input = validateTaskInput(req.body, true);
+  if (Object.keys(input).length === 0) {
+    throw new ApiError(400, "Provide at least one task field to update.");
+  }
+  if (input.subject) {
+    const subject = await Subject.findById(input.subject);
+    if (!subject) throw new ApiError(400, "The selected subject does not exist.");
+  }
+
+  const task = await Task.findByIdAndUpdate(req.params.id, input, {
+    new: true,
+    runValidators: true
+  }).populate("subject", subjectFields);
+  if (!task) throw new ApiError(404, "Task not found.");
+  res.json(task);
+});
+
 router.delete("/:id", async (req, res) => {
   if (!isValidId(req.params.id)) throw new ApiError(400, "Task ID is invalid.");
   const task = await Task.findByIdAndDelete(req.params.id);

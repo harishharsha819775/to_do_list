@@ -45,3 +45,10 @@ test("subject input trims accepted fields and rejects blank names", () => {
   });
   assert.throws(() => validateSubjectInput({ name: "   " }), { status: 400 });
 });
+
+test("partial task input validates only provided fields", () => {
+  assert.deepEqual(validateTaskInput({ status: "completed" }, true), {
+    status: "completed"
+  });
+  assert.throws(() => validateTaskInput({ status: "archived" }, true), { status: 400 });
+});
