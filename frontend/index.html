@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6fc">
+  <title>StudyFlow — Your study space</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 18a2 2 0 0 1 2-2h12M9 7h6m-6 3h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <span class="brand-name">studyflow</span>
+      </div>
+      <p class="section-label">Workspace</p>
+      <nav class="nav-list" id="mainNav">
+        <button class="nav-item active" type="button" data-view="all">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="4" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="14" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="14" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>All tasks</span><span class="nav-count" id="allCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="today">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2m-8 4h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Today</span><span class="nav-count" id="todayCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="upcoming">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 18a2 2 0 0 1 2-2h12M9 7h6m-6 3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Upcoming</span>
+        </button>
+        <button class="nav-item" type="button" data-view="completed">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="m8.5 12 2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Completed</span>
+        </button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="subject-heading"><p class="section-label">Subjects</p><button class="icon-button" id="addSubjectButton" type="button" aria-label="Add subject" title="Add subject"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      <div class="subject-list" id="subjectList"></div>
+      <div class="sidebar-bottom">A little progress each day adds up to big results.</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">Your personal study space</p><h1>Dashboard</h1></div>
+        <div class="topbar-date" id="todayLabel"></div>
+      </header>
+      <section class="welcome-row">
+        <div><h2 id="greeting">Make today count ✨</h2><p>Stay focused, keep learning, and celebrate every small win.</p></div>
+        <button class="primary-button" id="addTaskButton" type="button">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Add a task
+        </button>
+      </section>
+      <section class="overview" aria-label="Study progress overview">
+        <article class="overview-card progress-card">
+          <p class="card-label">Your progress</p>
+          <div class="progress-row">
+            <div class="progress-ring" id="progressRing"><span id="progressPercent">0%</span></div>
+            <div class="progress-copy"><strong id="progressSummary">Ready when you are</strong><span id="progressDetail">Add a task to start your study plan</span></div>
+          </div>
+        </article>
+        <article class="overview-card stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><strong class="stat-value" id="dueTodayValue">0</strong><span class="stat-caption">Tasks due today</span></div>
+        </article>
+        <article class="overview-card stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6m0 12h16M7 15l4-4 3 2 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><strong class="stat-value" id="completedValue">0</strong><span class="stat-caption">Tasks completed</span></div>
+        </article>
+      </section>
+
+      <section aria-labelledby="tasksTitle">
+        <div class="tasks-header">
+          <div><h2 id="tasksTitle">My tasks</h2><p id="taskSummary">Everything you need to stay on track</p></div>
+          <div class="task-controls">
+            <label class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input class="search-input" id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+            </label>
+            <select class="sort-select" id="sortSelect" aria-label="Sort tasks">
+              <option value="due">Due date</option><option value="priority">Priority</option><option value="created">Recently added</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-row" id="filterRow" aria-label="Filter tasks">
+          <button class="filter-button active" type="button" data-filter="all">All tasks</button>
+          <button class="filter-button" type="button" data-filter="active">To do</button>
+          <button class="filter-button" type="button" data-filter="completed">Completed</button>
+        </div>
+        <div class="task-list" id="taskList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading">
+        <div><h2 id="modalTitle">Add a study task</h2><p>Break your goals into one manageable next step.</p></div>
+        <button class="icon-button modal-close" type="button" id="closeModalButton" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <form id="taskForm">
+        <div class="form-grid">
+          <div class="form-field full"><label for="taskTitleInput">Task name</label><input class="field" id="taskTitleInput" name="title" type="text" maxlength="100" placeholder="e.g. Review chapter 4 notes" required></div>
+          <div class="form-field"><label for="taskSubjectInput">Subject</label><select class="field-select" id="taskSubjectInput" name="subject" required></select></div>
+          <div class="form-field"><label for="taskDateInput">Due date</label><input class="field" id="taskDateInput" name="dueDate" type="date" required></div>
+          <div class="form-field"><label for="taskPriorityInput">Priority</label><select class="field-select" id="taskPriorityInput" name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+          <div class="form-field full"><label for="taskNotesInput">Notes <span style="font-weight:400;color:#aaa8b6">(optional)</span></label><textarea class="field textarea" id="taskNotesInput" name="notes" maxlength="300" placeholder="Add a few details to help you get started..."></textarea></div>
+        </div>
+        <div class="modal-footer"><button class="secondary-button" type="button" id="cancelModalButton">Cancel</button><button class="primary-button" type="submit" id="saveTaskButton">Save task</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
